@@ -290,8 +290,8 @@ function scramble(el){const t=el.dataset.t;if(rm){el.textContent=t;return}el.set
 /* transitions */
 const ring=document.getElementById('ring'),hn=document.getElementById('hn'),hb=document.getElementById('hb');
 document.getElementById('ht').textContent=pad(N-1);
-let cur=-1,busy=false;
-function show(i,skip){document.body.classList.toggle('onlight',P[i].kind==='contact');slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i);s.inert=k!==i});const h=slides[i].querySelector('h2');if(h&&!skip)scramble(h);hn.textContent=pad(i);hb.style.transform=`scaleX(${i/(N-1)})`;try{history.replaceState(null,'','#'+P[i].id)}catch(e){}}
+let cur=-1,busy=false,start0=-1;
+function show(i,skip){document.body.classList.toggle('onlight',P[i].kind==='contact');slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i);s.inert=k!==i});const h=slides[i].querySelector('h2');if(h&&!skip)scramble(h);hn.textContent=pad(i);hb.style.transform=`scaleX(${i/(N-1)})`;try{history.replaceState(null,'','#'+P[i].id)}catch(e){}try{if(window.goatcounter&&goatcounter.count&&i!==start0)goatcounter.count({path:location.pathname+'#'+P[i].id,title:P[i].title})}catch(e){}}
 function go(i,x,y){
   if(busy||i<0||i>=N||i===cur)return;
   if(cur<0||rm){cur=i;show(i);return}
@@ -333,7 +333,7 @@ detail.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if(n
 
 /* boot */
 const boot=document.getElementById('boot'),bfill=document.getElementById('bfill'),bpct=document.getElementById('bpct');
-const start=Math.max(0,P.findIndex(p=>'#'+p.id===location.hash));
+const start=Math.max(0,P.findIndex(p=>'#'+p.id===location.hash));start0=start;
 show(start);cur=start;
 function reveal(x,y){if(!boot.isConnected||boot.dataset.done)return;boot.dataset.done=1;
   x=x??innerWidth/2;y=y??innerHeight/2;boot.style.transition='none';boot.style.clipPath=boot.style.webkitClipPath=`circle(150% at ${x}px ${y}px)`;boot.offsetWidth;
@@ -344,5 +344,6 @@ if(rm){boot.remove()}else{
 }
 })();
 </script>
+<script data-goatcounter="https://byrameen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
