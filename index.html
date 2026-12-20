@@ -23,7 +23,7 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 .slides{touch-action:none}
 .swipe{display:none}
-@media(max-width:700px){.swipe{display:block;position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);color:var(--soft);animation:sw 1.8s ease-in-out infinite}@keyframes sw{50%{transform:translate(-50%,-8px);opacity:.5}}.intro p{font-size:15px}.mid{gap:18px;padding:0 7vw}.meta.bl,.meta.br{bottom:3vh}.light .mid{padding-top:14vh}}
+@media(max-width:700px){.top{padding:2.6vh 5vw}.menu button.it{font-size:clamp(28px,9vw,44px)}.facts{grid-template-columns:minmax(0,1fr)!important;row-gap:2px!important}.facts dd{margin-bottom:12px!important}.dwrap{padding:3vh 6vw 8vh!important}.dbtn a,.dbtn button{width:100%;justify-content:center}.view{min-height:44px}.swipe{display:block;position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);color:var(--soft);animation:sw 1.8s ease-in-out infinite}@keyframes sw{50%{transform:translate(-50%,-8px);opacity:.5}}.intro p{font-size:15px}.mid{gap:18px;padding:0 7vw}.meta.bl,.meta.br{bottom:3vh}.light .mid{padding-top:14vh}}
 a{color:inherit}
 .mono{font:500 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
 .serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
@@ -121,6 +121,10 @@ button{font:inherit;color:inherit}
 .top{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:3.4vh 4vw;pointer-events:none}
 .top>*{pointer-events:auto}
 .logo{font:500 22px/1 "Cormorant Garamond",serif;letter-spacing:.18em;text-decoration:none;text-transform:uppercase}
+.tr{display:flex;align-items:center;gap:6px}
+.ghi{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);transition:opacity .2s}.ghi:hover{opacity:.7}
+.onlight .ghi{color:#15130f}
+.gh{gap:10px}
 .burger{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .burger i{display:block;width:26px;height:1px;background:var(--ink);box-shadow:0 6px 0 var(--ink)}
 .ring{position:fixed;z-index:6;width:10px;height:10px;margin:-5px 0 0 -5px;border:1px solid #f1ece3aa;border-radius:50%;pointer-events:none;opacity:0}
@@ -142,7 +146,7 @@ button{font:inherit;color:inherit}
 .hud span{display:none}
 @media(max-width:700px){.hud{display:none}}
 </style>
-<header class="top"><a class="logo" href="#" id="home">Rameen</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button></header>
+<header class="top"><a class="logo" href="#" id="home">Rameen</a><div class="tr"><a class="ghi" href="https://github.com/byrameen" target="_blank" rel="noopener" aria-label="GitHub profile"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button></div></header>
 <div class="ring" id="ring" aria-hidden="true"></div>
 <div class="hud mono" aria-hidden="true"><span id="hn">00</span><b><i id="hb"></i></b><span id="ht">07</span></div>
 <div class="boot" id="boot" aria-hidden="true"><div class="ld"><div class="ldbar"><i id="bfill"></i></div><span id="bpct">000</span></div></div>
@@ -155,7 +159,7 @@ button{font:inherit;color:inherit}
 .menu button.it span{font:500 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--dim)}
 .close{position:absolute;top:3.4vh;right:4vw;width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:26px;color:var(--ink)}
 </style>
-<nav class="menu" id="menu" aria-label="All work"><button class="close" id="mclose" aria-label="Close menu">×</button><div id="mlist"></div></nav>
+<nav class="menu" id="menu" aria-label="All work"><button class="close" id="mclose" aria-label="Close menu">×</button><div id="mlist"></div><a class="mono" href="https://github.com/byrameen" target="_blank" rel="noopener" style="margin-top:28px;color:var(--soft);text-decoration:none;padding:10px 0">GitHub ↗ github.com/byrameen</a></nav>
 
 <style>
 .detail{position:fixed;z-index:25;inset:0;background:var(--paper);color:#15130f;overflow-y:auto;transform:translateY(100%);transition:transform .9s cubic-bezier(.7,0,.2,1);visibility:hidden}
@@ -232,14 +236,14 @@ function scene(k,tone){
  if(k==='net'){let seed=5;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const pts=Array.from({length:30},(_,i)=>[60+r()*520,40+r()*300,i<4?9:2.5+r()*4]);let g='';pts.forEach((p,i)=>{pts.map((q,j)=>[j,Math.hypot(p[0]-q[0],p[1]-q[1])]).filter(x=>x[0]>i).sort((a,b)=>a[1]-b[1]).slice(0,2).forEach(([j])=>g+=`<line x1="${p[0]|0}" y1="${p[1]|0}" x2="${pts[j][0]|0}" y2="${pts[j][1]|0}" stroke="#5d5648" stroke-width="1"/>`)});pts.forEach((p,i)=>g+=`<circle cx="${p[0]|0}" cy="${p[1]|0}" r="${p[2].toFixed(1)}" fill="${i%5?'#cfc8bb':'#e6c27a'}"/>`);
    scr=`<div class="ui"><span class="sub">Persian NLP · co-citation network</span><svg viewBox="0 0 640 380" style="flex:1;width:100%">${g}</svg></div>`}
  if(k==='chat')scr=`<div class="ui chat"><span class="sub">9618 study bot</span><p class="u">What's the difference between a stack and a queue?</p><p class="b">A stack is last-in, first-out. A queue is first-in, first-out.</p><p class="u">Give me a Paper 2 example.</p><p class="b">Sure — let's trace enqueue and dequeue step by step…</p></div>`;
- if(k==='term')scr=`<div class="ui src" style="padding:2.4em 2.6em"><span class="ln"><span class="c">rameen ~ %</span> ./contact.sh</span><span class="ln">email   <span class="s">hello@example.com</span></span><span class="ln">github  <span class="s">github.com/byrameen</span></span><span class="ln"> </span><span class="ln"><span class="k">return</span> 0;</span></div>`;
+ if(k==='term')scr=`<div class="ui src" style="padding:2.4em 2.6em"><span class="ln"><span class="c">rameen ~ %</span> ./contact.sh</span><span class="ln">github  <span class="s">github.com/byrameen</span></span><span class="ln"> </span><span class="ln"><span class="k">return</span> 0;</span></div>`;
  return `<div class="scene" style="--glow:${glow}"><div class="desk"></div><div class="rig"><div class="lap"><div class="scr"><div class="in">${scr}</div></div><div class="base"></div></div>${extra}</div></div>`}
 /* build slides */
 const wrap=document.getElementById('slides');
 wrap.innerHTML=P.map((p,i)=>{
   const ph=`<div class="ph" style="${hue(p.id)}"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="code">${esc((p.code||'const rameen = {\n  role: "CS student & developer",\n  from: "Pakistan",\n  builds: ["web apps", "data sites", "tools"]\n}').repeat(6))}</div><img src="${p.img}.jpg" alt=""></div><div class="shade"></div><div class="scan"></div>`;
   if(p.kind==='intro')return `<section class="slide intro" aria-label="Introduction">${ph}<div class="mid"><span class="hi">&gt; HI, IT'S</span><h2 class="serif" data-t="Rameen">Rameen</h2><p>I'm a computer science student from Pakistan. I love writing code, building things for the web and digging into data — like an interactive site that tells the story of decades of UN speeches.</p><button class="view" data-go="1">Explore work ↓</button></div><span class="swipe mono" aria-hidden="true">Swipe up ↑</span><span class="meta l mono">Computer Science Student</span><span class="meta r mono">Portfolio</span><span class="meta bl mono">Pakistan</span><span class="meta br mono">00 — ${pad(work.length)}</span></section>`;
-  if(p.kind==='contact')return `<section class="slide intro light" aria-label="Contact">${ph}<div class="mid"><span class="hi">&gt; RETURN 0;</span><h2 class="serif" data-t="Contact">Contact</h2><p>Have a project, a business that needs software, or a question? I’m open to freelance work.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="view" href="mailto:hello@example.com">hello@example.com</a><a class="view" href="https://github.com/byrameen">GitHub ↗</a></div><p class="mono" style="font-size:10px;color:var(--dim)">Email is a placeholder</p></div><span class="meta bl mono">© 2026 Rameen</span><span class="meta br mono">END</span></section>`;
+  if(p.kind==='contact')return `<section class="slide intro light" aria-label="Contact">${ph}<div class="mid"><span class="hi">&gt; RETURN 0;</span><h2 class="serif" data-t="Contact">Contact</h2><p>Have a project, an idea or a question? Find my code and get in touch on GitHub.</p><a class="view gh" href="https://github.com/byrameen" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>github.com/byrameen ↗</a></div><span class="meta bl mono">© 2026 Rameen</span><span class="meta br mono">END</span></section>`;
   return `<section class="slide" aria-label="${esc(p.title)}">${ph}<div class="mid"><h2 data-t="${esc(p.title)}">${esc(p.title)}</h2><button class="view" data-open="${i}">View project ↗</button></div><span class="meta l mono">${esc(p.cat)}</span><span class="meta r mono">${esc(p.year)}</span><span class="meta bl mono st" style="--c:${p.c}">${esc(p.status)}</span><span class="meta br mono">${pad(work.indexOf(p)+1)} — ${pad(work.length)}</span></section>`;
 }).join('');
 const slides=[...wrap.children];
